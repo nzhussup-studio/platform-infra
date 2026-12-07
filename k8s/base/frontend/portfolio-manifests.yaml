@@ -1,21 +1,20 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: web-admin-panel
-  namespace: default
+  name: web-portfolio
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: web-admin-panel
+      app: web-portfolio
   template:
     metadata:
       labels:
-        app: web-admin-panel
+        app: web-portfolio
     spec:
       containers:
-        - name: web-admin-panel
-          image: nzhussup/web-admin-panel:latest
+        - name: web-portfolio
+          image: nzhussup/web-portfolio:latest
           ports:
             - containerPort: 8000
           resources:
@@ -25,18 +24,16 @@ spec:
             limits:
               cpu: 100m
               memory: 128Mi
-
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: web-admin-panel-service
-  namespace: default
+  name: web-portfolio-service
 spec:
   selector:
-    app: web-admin-panel
+    app: web-portfolio
   ports:
     - protocol: TCP
-      port: 8020
+      port: 8000
       targetPort: 8000
   type: ClusterIP

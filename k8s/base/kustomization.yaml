@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - backend/account-service-manifests.yaml
+  - backend/api-docs-manifests.yaml
+  - backend/base-service-manifests.yaml
+  - backend/image-service-manifests.yaml
+  - backend/keycloak-server-manifests.yaml
+  - backend/llm-service-manifests.yaml
+  - backend/redis-server-manifests.yaml
+  - frontend/admin-panel-manifests.yaml
+  - frontend/portfolio-manifests.yaml
+  - frontend/valentine-manifests.yaml
+  - network-policies/backend-services.yaml
+  - routes/api.yaml
+  - routes/security-policies.yaml
+  - routes/traffic-policies.yaml
+  - routes/web.yaml
+configurations:
+  - name-references.yaml

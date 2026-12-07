@@ -3,8 +3,7 @@ kind: HTTPRoute
 metadata:
   name: api-preflight
 spec:
-  parentRefs: [{ name: public-gateway, sectionName: https }]
-  hostnames: [api.nzhussup.dev]
+  parentRefs: [{ name: public-gateway, namespace: default, sectionName: https }]
   rules:
     - matches:
         - method: OPTIONS
@@ -36,8 +35,7 @@ kind: HTTPRoute
 metadata:
   name: api-public
 spec:
-  parentRefs: [{ name: public-gateway, sectionName: https }]
-  hostnames: [api.nzhussup.dev]
+  parentRefs: [{ name: public-gateway, namespace: default, sectionName: https }]
   rules:
     - matches:
         - path: { type: Exact, value: / }
@@ -82,8 +80,7 @@ kind: HTTPRoute
 metadata:
   name: api-user
 spec:
-  parentRefs: [{ name: public-gateway, sectionName: https }]
-  hostnames: [api.nzhussup.dev]
+  parentRefs: [{ name: public-gateway, namespace: default, sectionName: https }]
   rules:
     - matches:
         - path: { type: PathPrefix, value: /v1/me/account }
@@ -94,8 +91,7 @@ kind: HTTPRoute
 metadata:
   name: api-admin
 spec:
-  parentRefs: [{ name: public-gateway, sectionName: https }]
-  hostnames: [api.nzhussup.dev]
+  parentRefs: [{ name: public-gateway, namespace: default, sectionName: https }]
   rules:
     - matches:
         - path: { type: PathPrefix, value: /v1/admin/work-experiences }

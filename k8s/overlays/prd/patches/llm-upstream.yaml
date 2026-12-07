@@ -1,0 +1,12 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-llm-service
+spec:
+  template:
+    spec:
+      containers:
+        - name: backend-llm-service
+          env:
+            - name: BASE_SERVICE_URL
+              value: http://prd-backend-base-service:8010

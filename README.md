@@ -12,6 +12,11 @@ kubectl apply -f argocd/apps/project.yml
 kubectl apply -f argocd/root-app.yml
 ```
 
+The Kustomize production build is in `k8s/overlays/prd/`, with shared workloads
+and route rules in `k8s/base/` and the shared Gateway and TLS in
+`k8s/shared/edge/`. See the [production migration guide](docs/kustomize-migration.md)
+for Secret provisioning and storage setup.
+
 ### Argo CD Live Status
 
 <div align="center">
@@ -19,12 +24,9 @@ kubectl apply -f argocd/root-app.yml
 | Application | Status |
 | --- | --- |
 | [platform-root](https://argocd.nzhussup.dev/applications/platform-root) | ![platform-root status](https://argocd.nzhussup.dev/api/badge?name=platform-root) |
-| [services](https://argocd.nzhussup.dev/applications/services) | ![services status](https://argocd.nzhussup.dev/api/badge?name=services) |
-| [gateway](https://argocd.nzhussup.dev/applications/gateway) | ![gateway status](https://argocd.nzhussup.dev/api/badge?name=gateway) |
+| [platform-prd](https://argocd.nzhussup.dev/applications/platform-prd) | ![platform-prd status](https://argocd.nzhussup.dev/api/badge?name=platform-prd) |
+| [platform-edge](https://argocd.nzhussup.dev/applications/platform-edge) | ![platform-edge status](https://argocd.nzhussup.dev/api/badge?name=platform-edge) |
 | [envoy-gateway-controller](https://argocd.nzhussup.dev/applications/envoy-gateway-controller) | ![envoy-gateway-controller status](https://argocd.nzhussup.dev/api/badge?name=envoy-gateway-controller) |
-| [config](https://argocd.nzhussup.dev/applications/config) | ![config status](https://argocd.nzhussup.dev/api/badge?name=config) |
-| [https-encryption](https://argocd.nzhussup.dev/applications/https-encryption) | ![https-encryption status](https://argocd.nzhussup.dev/api/badge?name=https-encryption) |
-| [persistence](https://argocd.nzhussup.dev/applications/persistence) | ![persistence status](https://argocd.nzhussup.dev/api/badge?name=persistence) |
 
 </div>
 
@@ -207,17 +209,17 @@ To use this repository effectively, the following tools or environments are expe
 
 | Service           | Role                                           | Main Location                                                          |
 | ----------------- | ---------------------------------------------- | ---------------------------------------------------------------------- |
-| `Envoy Gateway`   | External routing, authentication, and policies  | `k8s/gateway/`                                                         |
-| `Let's Encrypt`   | TLS issuer and certificate automation          | `k8s/https-encryption/`                                                |
-| `Redis`           | Shared cache/runtime dependency                | `k8s/services/backend-services/backend-redis-server-deployment.yml`    |
-| `Keycloak`        | IAM, realm import, and auth runtime            | `k8s/services/backend-services/backend-keycloak-server-deployment.yml` |
-| `API Docs`        | Static unified Swagger UI                     | `k8s/services/backend-services/backend-api-docs-deployment.yml`        |
-| `Base Service`    | Core application backend service               | `k8s/services/backend-services/backend-base-service-deployment.yml`    |
-| `Image Service`   | Backend image/media service                    | `k8s/services/backend-services/backend-image-service-deployment.yml`   |
-| `LLM Service`     | Backend LLM integration service                | `k8s/services/backend-services/backend-llm-service-deployment.yml`     |
-| `Account Service` | Authenticated self-service account operations  | `k8s/services/backend-services/backend-account-service-deployment.yml` |
-| `Web Admin Panel` | Admin frontend runtime                         | `k8s/services/web-admin-panel/`                                        |
-| `Web Portfolio`   | Public frontend runtime                        | `k8s/services/web-portfolio/`                                          |
+| `Envoy Gateway`   | External routing, authentication, and policies  | `k8s/shared/edge/`, `k8s/base/routes/` |
+| `Let's Encrypt`   | TLS issuer and certificate automation          | `k8s/shared/edge/tls/` |
+| `Redis`           | Shared cache/runtime dependency                | `k8s/base/backend/redis-server-manifests.yaml` |
+| `Keycloak`        | IAM, realm import, and auth runtime            | `k8s/base/backend/keycloak-server-manifests.yaml` |
+| `API Docs`        | Static unified Swagger UI                     | `k8s/base/backend/api-docs-manifests.yaml` |
+| `Base Service`    | Core application backend service               | `k8s/base/backend/base-service-manifests.yaml` |
+| `Image Service`   | Backend image/media service                    | `k8s/base/backend/image-service-manifests.yaml` |
+| `LLM Service`     | Backend LLM integration service                | `k8s/base/backend/llm-service-manifests.yaml` |
+| `Account Service` | Authenticated self-service account operations  | `k8s/base/backend/account-service-manifests.yaml` |
+| `Web Admin Panel` | Admin frontend runtime                         | `k8s/base/frontend/admin-panel-manifests.yaml` |
+| `Web Portfolio`   | Public frontend runtime                        | `k8s/base/frontend/portfolio-manifests.yaml` |
 
 ## Release and Versioning
 

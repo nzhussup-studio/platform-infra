@@ -1,18 +1,20 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: config
+  name: platform-edge
   namespace: argocd
+  annotations:
+    argocd.argoproj.io/compare-options: ServerSideDiff=true
 spec:
   project: platform-infra
   source:
     repoURL: https://github.com/nzhussup-studio/platform-infra.git
     targetRevision: main
-    path: k8s/config
+    path: k8s/shared/edge
   destination:
     server: https://kubernetes.default.svc
     namespace: default
+  # Manual sync during the production migration.
   syncPolicy:
-    automated:
-      prune: true
-      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true

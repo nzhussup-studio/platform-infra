@@ -1,20 +1,21 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: network-policies
+  name: platform-prd
   namespace: argocd
   annotations:
-    argocd.argoproj.io/sync-wave: "1"
+    argocd.argoproj.io/compare-options: ServerSideDiff=true
 spec:
   project: platform-infra
   source:
     repoURL: https://github.com/nzhussup-studio/platform-infra.git
     targetRevision: main
-    path: k8s/network-policies
+    path: k8s/overlays/prd
   destination:
     server: https://kubernetes.default.svc
-    namespace: default
+    namespace: prd
+  # Manual sync during the production migration.
   syncPolicy:
-    automated:
-      prune: true
-      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true
+      - CreateNamespace=true

@@ -46,7 +46,7 @@ spec:
                   name: platform-config
                   key: REDIS_PORT
             - name: BASE_SERVICE_URL
-              value: http://backend-base-service.default.svc.cluster.local:8010
+              value: http://backend-base-service:8010
             - name: OPENROUTER_API_KEY
               valueFrom:
                 secretKeyRef:

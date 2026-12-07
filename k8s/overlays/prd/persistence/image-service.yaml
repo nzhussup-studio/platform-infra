@@ -10,8 +10,13 @@ spec:
     storage: 15Gi
   accessModes:
     - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  claimRef:
+    namespace: prd
+    name: prd-backend-image-service-pvc
   hostPath:
-    path: "/mnt/data/images"
+    path: "/mnt/data/prd/images"
+    type: Directory
 
 ---
 
@@ -20,6 +25,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: backend-image-service-pvc
 spec:
+  volumeName: prd-backend-image-service-pv
   storageClassName: manual
   accessModes:
     - ReadWriteOnce

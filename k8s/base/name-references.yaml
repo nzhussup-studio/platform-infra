@@ -1,0 +1,16 @@
+nameReference:
+  - kind: Service
+    version: v1
+    fieldSpecs:
+      - group: gateway.networking.k8s.io
+        kind: HTTPRoute
+        path: spec/rules/backendRefs/name
+  - kind: HTTPRoute
+    group: gateway.networking.k8s.io
+    fieldSpecs:
+      - group: gateway.envoyproxy.io
+        kind: SecurityPolicy
+        path: spec/targetRefs/name
+      - group: gateway.envoyproxy.io
+        kind: BackendTrafficPolicy
+        path: spec/targetRefs/name

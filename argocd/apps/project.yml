@@ -19,6 +19,8 @@ spec:
     - 'registry-1.docker.io/envoyproxy'
     - 'https://charts.jetstack.io'
   destinations:
+    - namespace: prd
+      server: https://kubernetes.default.svc
     - namespace: default
       server: https://kubernetes.default.svc
     - namespace: argocd

@@ -2,7 +2,6 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: backend-api-docs-ingress
-  namespace: default
 spec:
   podSelector:
     matchLabels:
@@ -24,7 +23,6 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: backend-base-service-ingress
-  namespace: default
 spec:
   podSelector:
     matchLabels:
@@ -49,7 +47,6 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: backend-image-service-ingress
-  namespace: default
 spec:
   podSelector:
     matchLabels:
@@ -71,7 +68,6 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: backend-llm-service-ingress
-  namespace: default
 spec:
   podSelector:
     matchLabels:
@@ -93,7 +89,6 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: backend-account-service-ingress
-  namespace: default
 spec:
   podSelector:
     matchLabels:
