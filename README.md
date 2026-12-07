@@ -17,6 +17,20 @@ and route rules in `k8s/base/` and the shared Gateway and TLS in
 `k8s/shared/edge/`. See the [production migration guide](docs/kustomize-migration.md)
 for Secret provisioning and storage setup.
 
+`platform-edge` manages the shared Gateway and TLS in `default`.
+`platform-prd` manages workloads and routes in `prd` with the `prd-` name
+prefix. Both applications currently use manual sync. On first sync,
+`platform-prd` can create the namespace and Kustomize generates its ConfigMaps.
+Provision `prd-platform-secrets` and `prd-keycloak-secrets` manually in `prd`
+before the workloads start.
+
+To preview the manifests locally:
+
+```bash
+kubectl kustomize k8s/shared/edge
+kubectl kustomize k8s/overlays/prd
+```
+
 ### Argo CD Live Status
 
 <div align="center">
@@ -27,6 +41,7 @@ for Secret provisioning and storage setup.
 | [platform-prd](https://argocd.nzhussup.dev/applications/platform-prd) | ![platform-prd status](https://argocd.nzhussup.dev/api/badge?name=platform-prd) |
 | [platform-edge](https://argocd.nzhussup.dev/applications/platform-edge) | ![platform-edge status](https://argocd.nzhussup.dev/api/badge?name=platform-edge) |
 | [envoy-gateway-controller](https://argocd.nzhussup.dev/applications/envoy-gateway-controller) | ![envoy-gateway-controller status](https://argocd.nzhussup.dev/api/badge?name=envoy-gateway-controller) |
+| [cert-manager](https://argocd.nzhussup.dev/applications/cert-manager) | ![cert-manager status](https://argocd.nzhussup.dev/api/badge?name=cert-manager) |
 
 </div>
 
@@ -49,8 +64,8 @@ The repository is operational in scope. It does not contain application business
 
 Current routing model:
 
-- public/frontend hosts can use both `.dev` and `.com`
-- backend API and Keycloak auth are exposed only on `.dev`
+- the production Gateway serves the configured `nzhussup.dev` hosts
+- the API uses `api.nzhussup.dev` and Keycloak uses `auth.nzhussup.dev`
 
 ## Architecture
 
@@ -167,12 +182,14 @@ The repository currently centers on:
 
 ```text
 .
+├── argocd/
+│   ├── root-app.yml          # Discovers child apps
+│   └── apps/                # Platform apps, controllers, and Argo CD settings
 ├── k8s/
-│   ├── services/              # Service and deployment manifests
-│   ├── gateway/              # Gateway API routes and traffic policies
-│   ├── https-encryption/     # TLS and certificate configuration
-│   ├── persistence/          # Persistent volume definitions
-│   └── discontinued-services/# Archived or no longer active manifests
+│   ├── base/                # Reusable workloads, routes, and network policies
+│   ├── overlays/prd/        # Production config, route hostnames, storage, FSDrive
+│   └── shared/edge/         # Shared Gateway, HTTP redirect, and TLS
+├── archive/                 # Retired manifests
 ├── docs/                     # Supporting operational documentation
 ├── scripts/                  # Utility and maintenance scripts
 └── .github/workflows/        # Release workflow automation
