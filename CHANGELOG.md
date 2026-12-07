@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.2.0](https://github.com/nzhussup/server-infra/compare/v2.1.0...v2.2.0) (2026-12-07)
+
+
+### Features
+
+* migrate fs to ts and add login page ([6da4df4](https://github.com/nzhussup/server-infra/commit/6da4df449cdf085f3cc2e8fa17990d2d8be95421))
+* migrate to kustomize ([d631f0e](https://github.com/nzhussup/server-infra/commit/d631f0e749cc3f75e205d1a1fca7ca80aef6a4ea))
+* optimize image upload ([158f6c1](https://github.com/nzhussup/server-infra/commit/158f6c1d24acd18ef8d74e82c0560e2143fe265c))
+
+
+### Bug Fixes
+
+* fix kustomize name mismatch ([ec79338](https://github.com/nzhussup/server-infra/commit/ec79338a44eb4c6e48c429c6f50f880a2a14b9b4))
+
 ## [2.1.0](https://github.com/nzhussup/server-infra/compare/v2.0.0...v2.1.0) (2026-11-10)
 
 
